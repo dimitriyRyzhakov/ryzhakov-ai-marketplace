@@ -8,3 +8,7 @@ Thumbs.db
 
 # Node (for plugin tooling, if any)
 node_modules/
+
+# Catalog site: generated search index and build output
+site/public/data/
+site/dist/
