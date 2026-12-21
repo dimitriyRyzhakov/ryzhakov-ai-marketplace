@@ -34,6 +34,12 @@ The helper script `scripts/release.sh` runs the mechanical steps. You still writ
 
    It does not commit. Review the diff.
 
+   For `sdd-engineering`, also run the evals on the working copy. They are paid model calls, so set a ceiling:
+
+   ```bash
+   node scripts/eval.mjs repo --scaffold --max-cost-usd 0.15
+   ```
+
 4. **Commit and open a PR to `main`.** Commit only the plugin changes and the release metadata for that plugin. Merge after review and CI passes.
 
 5. **Tag the release** from an up-to-date `main`:
@@ -61,6 +67,8 @@ The helper script `scripts/release.sh` runs the mechanical steps. You still writ
    Confirm the installed version matches the new one.
 
 ## Rollback
+
+Users can go back at once through the stable channel, see [Return to the verified release](#return-to-the-verified-release). This section is about repairing `main`.
 
 A published version cannot be withdrawn: users may already have it in their cache, and published tags are not moved. Rolling back therefore means publishing a **new, higher version** whose content matches the last good release.
 
@@ -98,16 +106,32 @@ For a security problem, follow [SECURITY.md](SECURITY.md) first and do not annou
 
 ## Release channels
 
-Right now there is one channel: `main`. Users get whatever version is in `plugin.json` on `main`.
+| Channel | Branch | Marketplace name | Add it with |
+| :- | :- | :- | :- |
+| latest | `main` | `ryzhakov-ai-marketplace` | `claude plugin marketplace add dimitriyRyzhakov/ryzhakov-ai-marketplace` |
+| stable | `stable` | `ryzhakov-ai-marketplace-stable` | `claude plugin marketplace add dimitriyRyzhakov/ryzhakov-ai-marketplace#stable` |
 
-If you ever need a beta channel, the pattern is:
+The names differ because Claude Code identifies a marketplace by its name and cannot hold two with the same one. On `stable`, `.claude-plugin/marketplace.json` pins each of our plugins to a release tag (`ref`) and its commit (`sha`), so a merge to `main` never changes what stable users get.
 
-1. Create a branch named `beta`.
-2. Add a second marketplace entry with a different name (for example `ryzhakov-ai-marketplace-beta`) whose source points at the `beta` branch.
-3. Give beta plugin versions a pre-release suffix, such as `0.3.0-beta.1`, so they are not confused with stable versions.
-4. Users who want beta add that second marketplace explicitly. Stable users are not affected.
+### Promote a release to stable
 
-Do not add channels until there is a real need. Each channel is another thing to keep in sync.
+1. The release is tagged and its evals are green: `node scripts/eval.mjs ryzhakov-ai-marketplace`.
+2. On a branch from `stable`, set `ref` and `sha` of the plugin to the new tag and commit (`git rev-list -n 1 <tag>`). Change nothing else.
+3. Open a PR to `stable`. CI installs every plugin from the pinned refs.
+4. After the merge, repeat the smoke eval on the installed copy: `node scripts/eval.mjs ryzhakov-ai-marketplace-stable --tag smoke`.
+
+### Return to the verified release
+
+A user who hits a bad release on latest does not have to wait for the fix:
+
+```bash
+claude plugin uninstall sdd-engineering@ryzhakov-ai-marketplace --prune -y
+claude plugin marketplace add dimitriyRyzhakov/ryzhakov-ai-marketplace#stable
+claude plugin install sdd-engineering@ryzhakov-ai-marketplace-stable
+claude plugin list
+```
+
+Use the same `--scope` as the original install. Do not keep the plugin enabled from both channels: the agents and skills would have the same names. The fix itself still ships on `main` as a new, higher version, as described in [Rollback](#rollback).
 
 ## Troubleshooting
 
