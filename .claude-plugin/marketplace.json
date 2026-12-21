@@ -13,7 +13,7 @@
       "description": "Upstream skill by Matteo Collina (mcollina/skills, MIT): Fastify routes, plugins, schemas, errors, testing. Downloaded from its repository at a pinned commit.",
       "source": {
         "source": "git-subdir",
-        "url": "mcollina/skills",
+        "url": "https://github.com/mcollina/skills.git",
         "path": "skills/fastify",
         "sha": "3a0074d0e7b404a57990e9270bf4ddbe787823fb"
       },
@@ -26,7 +26,7 @@
       "description": "Upstream skill from sickn33/antigravity-awesome-skills (MIT): type-level programming, tsconfig, performance, migrations. Downloaded from its repository at a pinned commit.",
       "source": {
         "source": "git-subdir",
-        "url": "sickn33/antigravity-awesome-skills",
+        "url": "https://github.com/sickn33/antigravity-awesome-skills.git",
         "path": "skills/typescript-expert",
         "sha": "70e76e09b8d001ee3726972bc5df1cfb4cf58ceb"
       },
@@ -39,7 +39,7 @@
       "description": "Upstream skill from pproenca/dot-skills (MIT): Zod schema design, parsing, errors, type inference. Downloaded from its repository at a pinned commit.",
       "source": {
         "source": "git-subdir",
-        "url": "pproenca/dot-skills",
+        "url": "https://github.com/pproenca/dot-skills.git",
         "path": "skills/.curated/zod",
         "sha": "cf93c57cac89d6fc3e4194686000411567f5caf3"
       },
