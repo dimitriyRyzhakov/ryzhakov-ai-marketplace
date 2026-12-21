@@ -8,6 +8,12 @@ Plugins run with your user's permissions and without a sandbox. Hooks, monitors,
 
 Vulnerabilities in Claude Code itself are not handled here. Report them to Anthropic through their own channels.
 
+## Rules for contributors
+
+- **No secrets.** Never commit tokens, API keys, passwords, or private keys, in code, docs, examples, or config files. If one is committed by mistake, treat it as leaked: revoke it first, then remove it from the repository.
+- **No absolute paths.** Do not hardcode paths such as `/Users/<name>/...`, `C:\...`, or `/home/<name>/...`. They break on other machines and expose local details. Use `${CLAUDE_PLUGIN_ROOT}` or paths relative to the plugin.
+- **Declare what you access.** Document in the README which hosts and resources a plugin contacts.
+
 ## Supported versions
 
 Only the latest released version of each plugin receives security fixes. Older versions are not patched; users should update to the latest release (see [RELEASING.md](RELEASING.md)).
@@ -36,6 +42,17 @@ Please include:
 - We will acknowledge your report as soon as we can and will keep you updated on progress.
 - We will confirm whether the issue is valid, work on a fix, and publish a new plugin version with a changelog entry that credits you, unless you ask to stay anonymous.
 - We ask that you give us a reasonable window to release a fix before public disclosure.
+
+## If a release is unsafe
+
+A published version cannot be deleted or changed, so the response is to ship a new version and tell users. Steps, in order:
+
+1. **Stop the spread.** Do not merge other changes to the affected plugin until the problem is understood.
+2. **Rotate any exposed secret** right away, then remove it from the repository history.
+3. **Publish a fix as a new patch version** using the rollback steps in [RELEASING.md](RELEASING.md). Do not reuse the bad version number.
+4. **If the plugin must not run at all**, tell users to uninstall it: `claude plugin uninstall <plugin-name>`. To remove it from users' machines in a future release, set `forceRemoveDeletedPlugins` (see [RELEASING.md](RELEASING.md)).
+5. **Publish a GitHub security advisory** under the repository's **Security** tab, naming the affected versions and the fixed version.
+6. **Add a changelog entry** that describes the problem, the affected versions, and what users must do.
 
 ## Protecting users of this marketplace
 

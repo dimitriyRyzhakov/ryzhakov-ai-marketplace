@@ -1,0 +1,15 @@
+# Code owners are requested for review on every PR that touches their paths.
+# The branch ruleset on main requires review from code owners (see CONTRIBUTING.md).
+
+# Default owner for everything in the repo
+*                       @dimitriyRyzhakov
+
+# Marketplace catalog and plugins
+/.claude-plugin/        @dimitriyRyzhakov
+/plugins/               @dimitriyRyzhakov
+
+# Security, release process, and CI
+/SECURITY.md            @dimitriyRyzhakov
+/RELEASING.md           @dimitriyRyzhakov
+/scripts/               @dimitriyRyzhakov
+/.github/               @dimitriyRyzhakov

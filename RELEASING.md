@@ -96,6 +96,19 @@ A published version cannot be withdrawn: users may already have it in their cach
 
 For a security problem, follow [SECURITY.md](SECURITY.md) first and do not announce the fix publicly before users can update.
 
+## Release channels
+
+Right now there is one channel: `main`. Users get whatever version is in `plugin.json` on `main`.
+
+If you ever need a beta channel, the pattern is:
+
+1. Create a branch named `beta`.
+2. Add a second marketplace entry with a different name (for example `ryzhakov-ai-marketplace-beta`) whose source points at the `beta` branch.
+3. Give beta plugin versions a pre-release suffix, such as `0.3.0-beta.1`, so they are not confused with stable versions.
+4. Users who want beta add that second marketplace explicitly. Stable users are not affected.
+
+Do not add channels until there is a real need. Each channel is another thing to keep in sync.
+
 ## Troubleshooting
 
 - **Users still see the old version.** Check that `version` in `plugin.json` was bumped on `main`. Ask the user to run the update commands above. If the cache is stale, delete it and reinstall.
