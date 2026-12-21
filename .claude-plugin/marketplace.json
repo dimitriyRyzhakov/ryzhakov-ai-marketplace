@@ -1,12 +1,9 @@
 {
-  "name": "ryzhakov-ai-marketplace",
+  "name": "ryzhakov-ai-marketplace-stable",
   "owner": {
     "name": "Dmytro Ryzhakov"
   },
-  "description": "Personal collection of Claude Code plugins by Dmytro Ryzhakov",
-  "metadata": {
-    "pluginRoot": "./plugins"
-  },
+  "description": "Stable channel: Claude Code plugins by Dmytro Ryzhakov, pinned to verified releases",
   "plugins": [
     {
       "name": "fastify-best-practices",
@@ -49,22 +46,46 @@
     },
     {
       "name": "engineering-paved-path",
-      "source": "./plugins/engineering-paved-path",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace.git",
+        "path": "plugins/engineering-paved-path",
+        "ref": "engineering-paved-path--v1.0.0",
+        "sha": "39a8011c257755514a26e5253b2d35b13b0fe112"
+      },
       "description": "Shared engineering skills: React, React Testing Library, frontend architecture, onion architecture, unit testing and security. Installs the upstream Fastify, TypeScript and Zod skills as dependencies."
     },
     {
       "name": "research-tools",
-      "source": "./plugins/research-tools",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace.git",
+        "path": "plugins/research-tools",
+        "ref": "research-tools--v1.0.1",
+        "sha": "39a8011c257755514a26e5253b2d35b13b0fe112"
+      },
       "description": "Read-only researcher agent that answers questions from the repository and the web with cited evidence."
     },
     {
       "name": "architecture-review",
-      "source": "./plugins/architecture-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace.git",
+        "path": "plugins/architecture-review",
+        "ref": "architecture-review--v1.0.0",
+        "sha": "39a8011c257755514a26e5253b2d35b13b0fe112"
+      },
       "description": "Read-only architecture-reviewer agent that checks a diff against layer and module boundaries with verified findings."
     },
     {
       "name": "sdd-engineering",
-      "source": "./plugins/sdd-engineering",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace.git",
+        "path": "plugins/sdd-engineering",
+        "ref": "sdd-engineering--v1.0.0",
+        "sha": "39a8011c257755514a26e5253b2d35b13b0fe112"
+      },
       "description": "Spec-Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, the run-plan pipeline and workflow retrospectives."
     }
   ]
