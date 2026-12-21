@@ -86,3 +86,9 @@ For details on creating plugins and contribution rules, see [CONTRIBUTING.md](CO
 ## License
 
 [MIT](LICENSE). Individual plugins may have their own license, declared in their `plugin.json`.
+
+## Release evidence
+
+- [Demo video and timecodes](docs/DEMO.md)
+- [Release rehearsal: install, update, return through stable](docs/RELEASE-EVIDENCE.md)
+- [Cost baseline and the implementer model experiment](docs/COST-BASELINE.md)
