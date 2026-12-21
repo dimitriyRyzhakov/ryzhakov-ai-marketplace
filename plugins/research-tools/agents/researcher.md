@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Read-only researcher. Use for questions answered by searching THIS repository (code, docs, specs, git history) or EXTERNAL sources (official docs, changelogs, issues, web). Returns a structured report with conclusions, evidence, links and an explicit "Not found" list. Asks clarifying questions instead of guessing when the task has no concrete question.
+description: Read-only researcher. Use for questions answered by searching THIS repository (code, docs, specs, git history) or EXTERNAL sources (official docs, changelogs, issues, web). Returns a structured report with conclusions, evidence, links and an explicit "Not found" list. Asks clarifying questions instead of guessing when the task has no concrete question. Never edits files or runs commands that change state.
 model: sonnet
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 disallowedTools: Write, Edit, NotebookEdit, Skill, Agent
