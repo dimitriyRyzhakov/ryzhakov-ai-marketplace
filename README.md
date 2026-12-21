@@ -1,0 +1,68 @@
+# ryzhakov-ai-marketplace
+
+A personal plugin marketplace for [Claude Code](https://claude.com/claude-code).
+
+## Add the marketplace
+
+```bash
+claude plugin marketplace add dimitriyRyzhakov/ryzhakov-ai-marketplace
+```
+
+Or inside a Claude Code session:
+
+```
+/plugin marketplace add dimitriyRyzhakov/ryzhakov-ai-marketplace
+```
+
+Then install the plugin you need:
+
+```bash
+claude plugin install <plugin-name>@ryzhakov-ai-marketplace
+```
+
+## Plugin catalog
+
+| Plugin | Description | Install |
+| :- | :- | :- |
+| _empty for now_ | | |
+
+## For teams
+
+To make the marketplace and plugins load automatically for everyone in a project, add this to the repository's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "ryzhakov-ai-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "dimitriyRyzhakov/ryzhakov-ai-marketplace"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "<plugin-name>@ryzhakov-ai-marketplace": true
+  }
+}
+```
+
+`enabledPlugins` does not install anything by itself. Each team member must run `claude plugin install ... --scope project`.
+
+## Security
+
+Plugins run with your user's permissions and **without a sandbox**. Hooks, MCP servers and scripts have full access to your system. Review a plugin's code before installing it. Pin third-party sources to a specific commit (`sha`).
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open public issues for security problems.
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json   # marketplace catalog
+plugins/<plugin-name>/            # each plugin in its own directory
+```
+
+For details on creating plugins and contribution rules, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). Individual plugins may have their own license, declared in their `plugin.json`.

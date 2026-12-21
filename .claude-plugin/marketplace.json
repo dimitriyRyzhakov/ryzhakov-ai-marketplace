@@ -1,0 +1,11 @@
+{
+  "name": "ryzhakov-ai-marketplace",
+  "owner": {
+    "name": "Dmytro Ryzhakov"
+  },
+  "description": "Personal collection of Claude Code plugins by Dmytro Ryzhakov",
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": []
+}
