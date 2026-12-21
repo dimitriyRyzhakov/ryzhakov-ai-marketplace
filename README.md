@@ -24,7 +24,11 @@ claude plugin install <plugin-name>@ryzhakov-ai-marketplace
 
 | Plugin | Description | Install |
 | :- | :- | :- |
-| _empty for now_ | | |
+| [sdd-engineering](plugins/sdd-engineering) | Spec-Driven Development workflow: spec, plan, implement, verify, retro. Installs the three plugins below | `claude plugin install sdd-engineering@ryzhakov-ai-marketplace` |
+| [engineering-paved-path](plugins/engineering-paved-path) | Shared engineering skills: React, RTL, frontend architecture, Fastify, onion architecture, unit testing, security, Zod, TypeScript | `claude plugin install engineering-paved-path@ryzhakov-ai-marketplace` |
+| [research-tools](plugins/research-tools) | Read-only `researcher` agent for repository and web questions | `claude plugin install research-tools@ryzhakov-ai-marketplace` |
+| [architecture-review](plugins/architecture-review) | Read-only `architecture-reviewer` agent for layer and module boundaries in a diff | `claude plugin install architecture-review@ryzhakov-ai-marketplace` |
+| fastify-best-practices · zod · typescript-expert | Upstream skills, not stored here: installed from their authors' repositories at a pinned commit (dependencies of `engineering-paved-path`) | installed automatically |
 
 ## For teams
 

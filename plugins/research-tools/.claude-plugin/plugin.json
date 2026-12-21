@@ -1,0 +1,16 @@
+{
+  "name": "research-tools",
+  "description": "Read-only researcher agent that answers questions from the repository and the web with cited evidence.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Dmytro Ryzhakov"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "homepage": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "keywords": [
+    "agent",
+    "research",
+    "read-only"
+  ]
+}
