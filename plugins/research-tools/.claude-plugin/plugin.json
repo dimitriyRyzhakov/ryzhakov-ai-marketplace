@@ -1,7 +1,7 @@
 {
   "name": "research-tools",
   "description": "Read-only researcher agent that answers questions from the repository and the web with cited evidence.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Dmytro Ryzhakov"
   },
