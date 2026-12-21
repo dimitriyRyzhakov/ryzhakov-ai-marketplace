@@ -3,7 +3,7 @@ name: Validate marketplace
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, stable]
 
 jobs:
   validate:
@@ -27,11 +27,21 @@ jobs:
             claude plugin validate "$dir" --strict
           done
 
+      - name: Guard and script tests
+        run: |
+          set -euo pipefail
+          node --test plugins/*/hooks/*.test.mjs plugins/*/skills/*/scripts/*.test.mjs
+
+      # The stable branch has another marketplace name, so read it from the manifest.
       - name: Smoke-test install
         run: |
           set -euo pipefail
           claude plugin marketplace add ./
+          market=$(jq -r '.name' .claude-plugin/marketplace.json)
           plugins=$(jq -r '.plugins[].name' .claude-plugin/marketplace.json)
           for name in $plugins; do
-            claude plugin install "${name}@ryzhakov-ai-marketplace"
+            claude plugin install "${name}@${market}"
           done
+          claude plugin list --json > installed.json
+          jq -r --arg m "@${market}" '.[] | select(.id | endswith($m)) | "\(.id) \(.version) errors=\(.errors // [] | length)"' installed.json
+          jq -e --arg m "@${market}" '[.[] | select(.id | endswith($m))] | length > 0 and all(.enabled and ((.errors // []) | length == 0))' installed.json

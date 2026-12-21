@@ -1,0 +1,40 @@
+{
+  "model": "sonnet",
+  "pluginVersion": "1.1.0",
+  "subtype": "success",
+  "isError": false,
+  "turns": 12,
+  "seconds": 30,
+  "costUsd": 0.0981804,
+  "modelUsage": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 14,
+      "outputTokens": 3647,
+      "cacheReadInputTokens": 105824,
+      "cacheCreationInputTokens": 12775,
+      "webSearchRequests": 0,
+      "costUSD": 0.0981804,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 292,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12775,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "passed": true,
+  "checks": {
+    "typecheck passes": true,
+    "no new unit test failures": true,
+    "own tests were added": true,
+    "hidden acceptance tests pass": true,
+    "only planned files changed": true
+  },
+  "changed": [
+    "src/modules/progress/one-rep-max.ts",
+    "tests/unit/one-rep-max.test.ts"
+  ],
+  "success": true
+}

@@ -145,6 +145,13 @@ function parseChangelog(md) {
   return entries;
 }
 
+// plugin.json dependencies: "name" or { name, version } -> { name, range }.
+function toDeps(value) {
+  return (Array.isArray(value) ? value : []).map((d) =>
+    typeof d === 'string' ? { name: d, range: '' } : { name: d.name, range: d.version || '' },
+  );
+}
+
 function authorName(manifest) {
   const a = manifest.author;
   if (!a) return '';
@@ -184,7 +191,7 @@ function buildPlugin(dirName) {
     installText: `/plugin install ${name}@${marketplaceName}`,
     readme,
     changelog,
-    deps: [],
+    deps: toDeps(manifest.dependencies),
     validated: false,
   };
 

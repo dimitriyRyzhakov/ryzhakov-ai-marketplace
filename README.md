@@ -20,7 +20,20 @@ Then install the plugin you need:
 claude plugin install <plugin-name>@ryzhakov-ai-marketplace
 ```
 
+### Stable channel
+
+`main` always has the newest versions. To get only releases that passed the evals and were promoted by hand, use the stable channel instead:
+
+```bash
+claude plugin marketplace add dimitriyRyzhakov/ryzhakov-ai-marketplace#stable
+claude plugin install <plugin-name>@ryzhakov-ai-marketplace-stable
+```
+
+See [RELEASING.md](RELEASING.md#release-channels) for how to switch or go back.
+
 ## Plugin catalog
+
+Browse it with search at <https://dimitriyryzhakov.github.io/ryzhakov-ai-marketplace/>.
 
 | Plugin | Description | Install |
 | :- | :- | :- |
@@ -63,6 +76,9 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open pu
 ```
 .claude-plugin/marketplace.json   # marketplace catalog
 plugins/<plugin-name>/            # each plugin in its own directory
+evals/                            # eval cases for sdd-engineering, run with scripts/eval.mjs
+experiments/                      # fixtures of the cost experiment, see docs/COST-BASELINE.md
+site/                             # catalog site on GitHub Pages
 ```
 
 For details on creating plugins and contribution rules, see [CONTRIBUTING.md](CONTRIBUTING.md).

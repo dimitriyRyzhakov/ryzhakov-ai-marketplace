@@ -46,7 +46,7 @@ Restart Claude Code (or start a new session) after installing so the agents are 
 |---|---|---|---|
 | `spec-creator` | agent | opus | Idea + designs → questions until nothing is unclear → `Status: draft` spec. Writes only spec files |
 | `implementation-planner` | agent | opus | Approved spec → requirements check (R/E/N/U items), recommendations, single / multi mode, step plan ≤ ~250 lines. Read-only |
-| `implementer` | agent | inherit | Executes a READY plan or a `Fix:` list, runs checks on its own changes. No git writes, no reviews |
+| `implementer` | agent | sonnet | Executes a READY plan or a `Fix:` list, runs checks on its own changes. No git writes, no reviews |
 | `plan-verifier` | agent | sonnet | Checks the finished code against every plan item and spec AC, re-running commands itself. Read-only |
 | `run-plan` | skill, `/sdd-engineering:run-plan` | — | The delivery pipeline from implementer to the final gate |
 | `workflow-retro` | skill, `/sdd-engineering:workflow-retro` | — | Retrospective of a run, from session transcripts |
@@ -112,6 +112,13 @@ parallel work, a test plan and out-of-scope items. Claude saves it to
 
 ```
 /sdd-engineering:run-plan order-export
+```
+
+Preview it first with `--dry-run`: it prints the seven stages, the agent for each, what would be
+skipped and any blocker, and starts or changes nothing.
+
+```
+/sdd-engineering:run-plan order-export --dry-run
 ```
 
 | Stage | Who | Required |
@@ -234,6 +241,7 @@ anything. Use Claude Code's permission settings and sandbox for isolation.
 
 | sdd-engineering | engineering-paved-path | research-tools | architecture-review |
 |---|---|---|---|
+| 1.1.0 | ^1.0.0 | ^1.0.0 | ^1.0.0 |
 | 1.0.0 | ^1.0.0 | ^1.0.0 | ^1.0.0 |
 
 Release notes: [CHANGELOG.md](CHANGELOG.md). Releases follow the marketplace's `RELEASING.md`, in
@@ -243,7 +251,8 @@ dependency order: `engineering-paved-path` → `research-tools` → `architectur
 
 - `test-writer`, `security-reviewer`, `integration-checker`, `doc-writer` agents. `run-plan` uses them
   when your project provides agents with these names, and skips or replaces the stage otherwise.
-- Evals for the agents (planned).
+- Evals. They live in the marketplace repository (`evals/`, run with `node scripts/eval.mjs`), not in
+  the installed plugin.
 
 ## License
 

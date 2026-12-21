@@ -1,0 +1,40 @@
+{
+  "model": "opus",
+  "pluginVersion": "1.0.0",
+  "subtype": "success",
+  "isError": false,
+  "turns": 13,
+  "seconds": 30,
+  "costUsd": 0.20564780000000002,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 2916,
+      "cacheReadInputTokens": 76479,
+      "cacheCreationInputTokens": 16499,
+      "webSearchRequests": 0,
+      "costUSD": 0.20564780000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 318,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16499,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "passed": true,
+  "checks": {
+    "typecheck passes": true,
+    "no new unit test failures": true,
+    "own tests were added": true,
+    "hidden acceptance tests pass": true,
+    "only planned files changed": true
+  },
+  "changed": [
+    "src/modules/progress/one-rep-max.ts",
+    "tests/unit/one-rep-max.test.ts"
+  ],
+  "success": true
+}
