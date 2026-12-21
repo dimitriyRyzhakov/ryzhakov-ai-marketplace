@@ -1,0 +1,37 @@
+name: Validate marketplace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Verify the CLI package name and install method in the official docs before the first run
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate marketplace
+        run: claude plugin validate . --strict
+
+      - name: Validate each plugin
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for dir in plugins/*/; do
+            echo "Validating $dir"
+            claude plugin validate "$dir" --strict
+          done
+
+      - name: Smoke-test install
+        run: |
+          set -euo pipefail
+          claude plugin marketplace add ./
+          plugins=$(jq -r '.plugins[].name' .claude-plugin/marketplace.json)
+          for name in $plugins; do
+            claude plugin install "${name}@ryzhakov-ai-marketplace"
+          done
