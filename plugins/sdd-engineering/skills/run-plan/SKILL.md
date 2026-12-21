@@ -2,7 +2,7 @@
 name: run-plan
 description: Runs the Spec-Driven Development delivery pipeline for an approved plan (implementer → architecture + security review → fix loop → optional tests → optional UI smoke → plan-verifier → optional docs → gate), keeping state in the feature ledger. User-invoked only.
 disable-model-invocation: true
-argument-hint: <slug | plan path> [notes…] [designs: <paths>] [--from <stage>] [--rounds N]
+argument-hint: <slug | plan path> [notes…] [designs: <paths>] [--from <stage>] [--rounds N] [--dry-run]
 ---
 
 # /sdd-engineering:run-plan — Spec-Driven Delivery
@@ -26,6 +26,39 @@ ledger layout are described in the plugin README.
   export the frames as PNG first (or ask the user to).
 - `--from <stage>`: `implement | review | tests | smoke | verify | docs | gate`. `--rounds N`: fix
   rounds per stage before asking (default 2).
+- `--dry-run`: preview only. Follow "Dry run" below instead of Stage 0 and the stages, then stop.
+
+## Dry run (`--dry-run`)
+
+Shows what a real run would do, without doing it. Read-only: use only Read, Glob and Grep. Launch no
+agent, write or edit no file (no ledger, no `notes.md`, no `Mode:`), create no branch, run no check
+command, ask no question.
+
+1. Read `.claude/work/<slug>/plan.md`, the spec its `Spec:` names and, if it exists, `state.md`.
+2. Collect blockers, everything Stage 0 would stop on: plan missing or not `Status: READY`, spec
+   missing or not `Status: approved`, `architecture-reviewer` not installed. `Mode: ASK_USER` is not a
+   blocker: report it as "asks you first".
+3. Resolve the optional stages as in "Optional stages" and the start stage (`--from`, else the first
+   stage not DONE in the ledger, else implement).
+4. Reply with exactly this and stop. Keep all seven rows, in this order. `Action` is `run`, `skip` or
+   `done`; the note gives the reason for a skip:
+
+```md
+DRY RUN: <slug> — nothing was started or changed
+Plan: <status> · Spec: <status> · Mode: <mode> · Starts at: <stage>
+
+| # | Stage | Agent / tool | Action | Note |
+|---|---|---|---|---|
+| 1 | implement | implementer | run | |
+| 2 | review | architecture-reviewer + <security> | run | |
+| 3 | tests | | | |
+| 4 | smoke | | | |
+| 5 | verify | plan-verifier | run | |
+| 6 | docs | | | |
+| 7 | gate | <name or full checks> | run | |
+
+Blockers: <none, or one per line>
+```
 
 ## Optional stages
 

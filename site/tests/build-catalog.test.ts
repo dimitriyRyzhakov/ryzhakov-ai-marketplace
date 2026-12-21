@@ -52,6 +52,19 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 describe('build-catalog', () => {
+  it('reads dependencies from plugin.json in both forms', () => {
+    expect(build().plugins[0].deps).toEqual([]);
+    write('plugins/demo/.claude-plugin/plugin.json', {
+      name: 'demo',
+      version: '1.2.0',
+      dependencies: ['zod', { name: 'base', version: '^1.0.0' }],
+    });
+    expect(build().plugins[0].deps).toEqual([
+      { name: 'zod', range: '' },
+      { name: 'base', range: '^1.0.0' },
+    ]);
+  });
+
   it('collects every artifact type with invocations and tools', () => {
     write('plugins/demo/skills/refactor/SKILL.md', '---\nname: refactor\ndescription: >\n  Refactor React\n  components.\nallowed-tools: Read, Edit\n---\nBody text.\n');
     write('plugins/demo/agents/reviewer.md', '---\nname: reviewer\ndescription: "Reviews code."\ntools: [Read, Grep]\n---\nAgent body.\n');

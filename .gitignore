@@ -12,3 +12,9 @@ node_modules/
 # Catalog site: generated search index and build output
 site/public/data/
 site/dist/
+
+# Eval results
+evals/results/
+
+# Demo recordings (published as release assets)
+demo/

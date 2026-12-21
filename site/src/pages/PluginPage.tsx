@@ -1,7 +1,7 @@
 import { BackLink, InstallRow, KindDot, ValidatedBadge } from '../components/ui';
 import { t } from '../i18n';
 import { useCatalog } from '../lib/catalog';
-import { artifactHash } from '../lib/router';
+import { artifactHash, pluginHash } from '../lib/router';
 import { NotFound } from './NotFound';
 
 const SECTIONS = ['skill', 'agent', 'command', 'hook', 'mcp'] as const;
@@ -65,6 +65,37 @@ export function PluginPage({ name }: { name: string }) {
               </div>
             );
           })}
+        </section>
+      )}
+
+      {plugin.deps.length > 0 && (
+        <section className="block">
+          <h2>{t.plugin.dependencies}</h2>
+          <p className="detail-desc">{t.plugin.dependencyNote}</p>
+          <div className="item-grid">
+            {plugin.deps.map((dep) => {
+              const target = plugins[dep.name];
+              const body = (
+                <>
+                  <div className="item-top">
+                    <span className="name">{target?.displayName ?? dep.name}</span>
+                    <span className="inv">{dep.range || t.plugin.anyVersion}</span>
+                  </div>
+                  <div className="desc">{target?.description ?? t.plugin.upstream}</div>
+                </>
+              );
+              // Upstream plugins live in their authors' repositories and have no page here.
+              return target ? (
+                <a key={dep.name} className="item" href={pluginHash(dep.name)}>
+                  {body}
+                </a>
+              ) : (
+                <div key={dep.name} className="item">
+                  {body}
+                </div>
+              );
+            })}
+          </div>
         </section>
       )}
 

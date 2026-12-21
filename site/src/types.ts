@@ -8,6 +8,12 @@ export interface ChangelogEntry {
   summary: string;
 }
 
+/** Another plugin this one installs. `range` is empty when any version fits. */
+export interface PluginDep {
+  name: string;
+  range: string;
+}
+
 export interface Plugin {
   name: string;
   displayName: string;
@@ -20,7 +26,7 @@ export interface Plugin {
   installText: string;
   readme: string[];
   changelog: ChangelogEntry[];
-  deps: string[];
+  deps: PluginDep[];
   validated: boolean;
 }
 

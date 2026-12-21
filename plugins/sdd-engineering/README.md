@@ -114,6 +114,13 @@ parallel work, a test plan and out-of-scope items. Claude saves it to
 /sdd-engineering:run-plan order-export
 ```
 
+Preview it first with `--dry-run`: it prints the seven stages, the agent for each, what would be
+skipped and any blocker, and starts or changes nothing.
+
+```
+/sdd-engineering:run-plan order-export --dry-run
+```
+
 | Stage | Who | Required |
 |---|---|---|
 | preflight | main session: checks plan READY + spec approved, creates branch and ledger | yes |
@@ -234,6 +241,7 @@ anything. Use Claude Code's permission settings and sandbox for isolation.
 
 | sdd-engineering | engineering-paved-path | research-tools | architecture-review |
 |---|---|---|---|
+| 1.1.0 | ^1.0.0 | ^1.0.0 | ^1.0.0 |
 | 1.0.0 | ^1.0.0 | ^1.0.0 | ^1.0.0 |
 
 Release notes: [CHANGELOG.md](CHANGELOG.md). Releases follow the marketplace's `RELEASING.md`, in
@@ -243,7 +251,8 @@ dependency order: `engineering-paved-path` → `research-tools` → `architectur
 
 - `test-writer`, `security-reviewer`, `integration-checker`, `doc-writer` agents. `run-plan` uses them
   when your project provides agents with these names, and skips or replaces the stage otherwise.
-- Evals for the agents (planned).
+- Evals. They live in the marketplace repository (`evals/`, run with `node scripts/eval.mjs`), not in
+  the installed plugin.
 
 ## License
 
