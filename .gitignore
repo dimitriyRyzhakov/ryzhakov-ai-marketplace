@@ -1,0 +1,10 @@
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (for plugin tooling, if any)
+node_modules/
