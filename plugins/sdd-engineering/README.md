@@ -46,7 +46,7 @@ Restart Claude Code (or start a new session) after installing so the agents are 
 |---|---|---|---|
 | `spec-creator` | agent | opus | Idea + designs → questions until nothing is unclear → `Status: draft` spec. Writes only spec files |
 | `implementation-planner` | agent | opus | Approved spec → requirements check (R/E/N/U items), recommendations, single / multi mode, step plan ≤ ~250 lines. Read-only |
-| `implementer` | agent | inherit | Executes a READY plan or a `Fix:` list, runs checks on its own changes. No git writes, no reviews |
+| `implementer` | agent | sonnet | Executes a READY plan or a `Fix:` list, runs checks on its own changes. No git writes, no reviews |
 | `plan-verifier` | agent | sonnet | Checks the finished code against every plan item and spec AC, re-running commands itself. Read-only |
 | `run-plan` | skill, `/sdd-engineering:run-plan` | — | The delivery pipeline from implementer to the final gate |
 | `workflow-retro` | skill, `/sdd-engineering:workflow-retro` | — | Retrospective of a run, from session transcripts |
