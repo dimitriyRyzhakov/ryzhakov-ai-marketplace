@@ -1,0 +1,24 @@
+{
+  "name": "architecture-review",
+  "description": "Read-only architecture-reviewer agent that checks a diff against layer and module boundaries with verified findings.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Dmytro Ryzhakov"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "homepage": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "keywords": [
+    "agent",
+    "architecture",
+    "code-review",
+    "read-only"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    "fastify-best-practices"
+  ]
+}

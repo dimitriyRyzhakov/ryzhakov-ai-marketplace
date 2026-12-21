@@ -1,0 +1,32 @@
+{
+  "name": "sdd-engineering",
+  "description": "Spec-Driven Development workflow: spec-creator, implementation-planner, implementer and plan-verifier agents, the run-plan pipeline and workflow retrospectives.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Dmytro Ryzhakov"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "homepage": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "keywords": [
+    "sdd",
+    "spec-driven-development",
+    "agents",
+    "workflow",
+    "planning"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

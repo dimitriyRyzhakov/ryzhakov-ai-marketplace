@@ -1,0 +1,26 @@
+{
+  "name": "engineering-paved-path",
+  "description": "Shared engineering skills: React, React Testing Library, frontend architecture, onion architecture, unit testing and security. Installs the upstream Fastify, TypeScript and Zod skills as dependencies.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Dmytro Ryzhakov"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "homepage": "https://github.com/dimitriyRyzhakov/ryzhakov-ai-marketplace",
+  "keywords": [
+    "skills",
+    "react",
+    "fastify",
+    "architecture",
+    "testing",
+    "security",
+    "zod",
+    "typescript"
+  ],
+  "dependencies": [
+    "fastify-best-practices",
+    "typescript-expert",
+    "zod"
+  ]
+}
